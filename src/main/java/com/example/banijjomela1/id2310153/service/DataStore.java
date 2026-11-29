@@ -1,0 +1,16 @@
+package com.example.banijjomela1.id2310153.service;
+import com.example.banijjomela1.id2310153.visitor.model.*; import com.example.banijjomela1.id2310153.ticketingofficer.model.*; import java.io.*; import java.nio.file.*; import java.time.*; import java.util.*;
+public class DataStore {
+ public static ArrayList<Ticket> tickets=new ArrayList<>(); public static ArrayList<Stall> stalls=new ArrayList<>(); public static ArrayList<Event> events=new ArrayList<>(); public static ArrayList<Feedback> feedbacks=new ArrayList<>(); public static ArrayList<RefundRequest> refunds=new ArrayList<>();
+ private static final Path DIR=Path.of("data");
+ public static void load(){try{Files.createDirectories(DIR);tickets=read("tickets.dat",tickets);refunds=read("refunds.dat",refunds);feedbacks=read("feedbacks.dat",feedbacks);stalls=read("stalls.dat",sampleStalls());events=read("events.dat",sampleEvents());}catch(Exception e){System.out.println("Data load: "+e.getMessage());}}
+ @SuppressWarnings("unchecked") private static <T> ArrayList<T> read(String file,ArrayList<T> fallback){Path p=DIR.resolve(file);if(!Files.exists(p))return fallback;try(ObjectInputStream in=new ObjectInputStream(Files.newInputStream(p))){return (ArrayList<T>)in.readObject();}catch(Exception e){System.out.println("Could not read "+file+": "+e.getMessage());return fallback;}}
+ private static void write(String file,Object data){try(ObjectOutputStream out=new ObjectOutputStream(Files.newOutputStream(DIR.resolve(file)))){out.writeObject(data);}catch(IOException e){throw new RuntimeException("Could not save "+file,e);}}
+ public static void save(){try{Files.createDirectories(DIR);write("tickets.dat",tickets);write("refunds.dat",refunds);write("feedbacks.dat",feedbacks);write("stalls.dat",stalls);write("events.dat",events);}catch(Exception e){System.out.println(e.getMessage());}}
+ public static String nextID(String prefix,int size){return prefix+String.format("%03d",size+1);}
+ public static ArrayList<Stall> sampleStalls(){ArrayList<Stall>a=new ArrayList<>();a.add(new Stall("S01","Nakshi Kantha House","Handicraft","A-01","Rina Akter","Traditional handmade products"));a.add(new Stall("S02","Tech World","Electronics","B-04","Rahim Uddin","Gadgets and accessories"));a.add(new Stall("S03","Sweet Corner","Food","C-02","Mita Das","Local sweets and snacks"));return a;}
+ public static ArrayList<Event> sampleEvents(){ArrayList<Event>a=new ArrayList<>();a.add(new Event("E01","Opening Ceremony",LocalDate.now(),LocalTime.of(10,0),"Main Stage","Official fair opening"));a.add(new Event("E02","Cultural Show",LocalDate.now(),LocalTime.of(17,0),"Main Stage","Music and dance"));return a;}
+ public static Ticket findTicket(String id){for(Ticket t:tickets)if(t.getTicketID().equalsIgnoreCase(id))return t;return null;}
+ public static RefundRequest findRefund(String id){for(RefundRequest r:refunds)if(r.getRequestID().equalsIgnoreCase(id))return r;return null;}
+ public static SalesReport dailyReport(LocalDate date){int total=0,valid=0,used=0,cancelled=0;double revenue=0;for(Ticket t:tickets)if(t.getPurchaseDate().equals(date)){total++;revenue+=t.getTotalPrice();switch(t.getStatus()){case VALID,REFUND_PENDING->valid++;case USED->used++;case CANCELLED->cancelled++;default->{}}}return new SalesReport(date,total,valid,used,cancelled,revenue);}
+}
