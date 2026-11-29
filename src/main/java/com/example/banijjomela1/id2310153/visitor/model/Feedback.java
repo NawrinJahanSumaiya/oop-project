@@ -1,0 +1,6 @@
+package com.example.banijjomela1.id2310153.visitor.model;
+import java.io.Serializable; import java.time.LocalDate;
+public class Feedback implements Serializable {private static final long serialVersionUID=1L; private String feedbackID,visitorID,type,subject,message,status; private LocalDate submissionDate;
+ public Feedback(String id,String vid,String type,String subject,String message){if(type==null||type.isBlank()||subject==null||subject.isBlank()||message==null||message.trim().length()<10)throw new IllegalArgumentException("Choose a type, enter subject and message (minimum 10 characters)");feedbackID=id;visitorID=vid;this.type=type;this.subject=subject.trim();this.message=message.trim();status="New";submissionDate=LocalDate.now();}
+ public String getFeedbackID(){return feedbackID;} public String getVisitorID(){return visitorID;} public String getType(){return type;} public String getSubject(){return subject;} public String getMessage(){return message;} public String getStatus(){return status;} public LocalDate getSubmissionDate(){return submissionDate;} public void setStatus(String s){status=s;}
+ @Override public String toString(){return feedbackID+" | "+type+" | "+subject+" | "+status;} }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<VBox fx:controller="com.example.banijjomela1.id2310153.home.HomeController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" spacing="22" alignment="CENTER" style="-fx-background-color: #f4f6f8;" prefWidth="1050" prefHeight="700">
+ <padding><Insets top="45" right="50" bottom="45" left="50"/></padding>
+ <Label text="BANIJJO MELA" style="-fx-font-size: 32px; -fx-font-weight: bold;"/><Label text="Trade Fair Management System" style="-fx-font-size: 18px;"/>
+ <Label text="Select your role to continue"/><HBox alignment="CENTER" spacing="25"><Button text="Visitor Dashboard" onAction="#openVisitor" prefWidth="220" prefHeight="55"/><Button text="Ticketing Officer Dashboard" onAction="#openOfficer" prefWidth="250" prefHeight="55"/></HBox>
+ <Label text="Student Project | ID: 2310153"/>
+</VBox>

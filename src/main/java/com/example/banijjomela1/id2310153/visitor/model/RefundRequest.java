@@ -1,0 +1,7 @@
+package com.example.banijjomela1.id2310153.visitor.model;
+import java.io.Serializable; import java.time.LocalDate;
+public class RefundRequest implements Serializable {private static final long serialVersionUID=1L; private String requestID,ticketID,visitorID,reason,status,officerNote,officerID; private LocalDate requestDate;
+ public RefundRequest(String id,String tid,String vid,String reason){if(reason==null||reason.isBlank())throw new IllegalArgumentException("Refund reason is required");requestID=id;ticketID=tid;visitorID=vid;this.reason=reason.trim();status="Pending";requestDate=LocalDate.now();officerNote="";officerID="";}
+ public String getRequestID(){return requestID;} public String getTicketID(){return ticketID;} public String getVisitorID(){return visitorID;} public String getReason(){return reason;} public String getStatus(){return status;} public String getOfficerNote(){return officerNote;} public String getOfficerID(){return officerID;} public LocalDate getRequestDate(){return requestDate;}
+ public void updateStatus(String s,String oid,String note){if(!status.equals("Pending"))throw new IllegalStateException("Request already processed");if(!s.equals("Approved")&&!s.equals("Rejected"))throw new IllegalArgumentException("Invalid refund status");status=s;officerID=oid;officerNote=note==null?"":note;}
+ @Override public String toString(){return requestID+" | Ticket "+ticketID+" | "+requestDate+" | "+status;} }
